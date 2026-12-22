@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh MyoTFT aggregate stats every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+Unit=myotft-stats-refresh.service
+
+[Install]
+WantedBy=timers.target

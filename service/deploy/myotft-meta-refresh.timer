@@ -1,0 +1,12 @@
+[Unit]
+Description=Refresh MyoTFT reference meta daily
+
+[Timer]
+OnBootSec=5min
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=10min
+Persistent=true
+Unit=myotft-meta-refresh.service
+
+[Install]
+WantedBy=timers.target

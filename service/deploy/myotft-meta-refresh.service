@@ -1,0 +1,22 @@
+[Unit]
+Description=MyoTFT public reference meta snapshot refresh
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=myotft
+Group=myotft
+WorkingDirectory=/opt/myotft
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=UV_CACHE_DIR=/var/lib/myotft/uv-cache
+ExecStart=/opt/myotft/bin/uv run --no-project --offline --python /usr/bin/python3 -m service.meta_source --database /var/lib/myotft/reference_meta.sqlite3
+TimeoutStartSec=240
+Nice=10
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/myotft /opt/myotft/src/data
+

@@ -1,0 +1,26 @@
+name: Riot TFT collector
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: riot-tft-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: ${{ github.repository_owner != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .collector-state
+          key: riot-tft-state-${{ github.repository }}-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: riot-tft-state-${{ github.repository }}-${{ github.ref_name }}-
+      - name: Run collector (explicit opt-in)
+        if: ${{ secrets.RIOT_API_KEY != '' }}
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: node .github/collector/collector.mjs

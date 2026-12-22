@@ -1,0 +1,21 @@
+[Unit]
+Description=MyoTFT aggregate stats snapshot refresh
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=myotft
+Group=myotft
+WorkingDirectory=/opt/myotft
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/myotft/bin/uv run --no-project --offline --python /usr/bin/python3 -m service.refresh_stats_snapshot --database /var/lib/myotft/myotft.sqlite3 --snapshot /var/lib/myotft/stats-snapshot.json
+TimeoutStartSec=1h
+MemoryMax=1G
+Nice=10
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/myotft
